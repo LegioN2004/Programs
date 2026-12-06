@@ -1,0 +1,177 @@
+\documentclass[twocolumn]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{float}
+\title{Visual Speech Recognition in Tai Phake}
+\author{}
+\date{October 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Visual Speech Recognition (VSR), also called lip-reading, is the process of recognizing speech by observing the movements of a person's lips and mouth in a video. In this process, a computer studies the changes in mouth shape over a sequence of video frames and uses them to predict the words spoken by a person. This makes it possible to study speech without using audio as input. Visual speech recognition can be useful when audio is not available or when speech cannot be heard clearly. However, recognizing speech from lip movements is not always easy. Some sounds produce similar mouth movements, which makes them difficult to distinguish using visual information alone \cite{fernandezlopez2018survey}.
+
+With the development of deep learning, researchers have developed different models for visual speech recognition. These models can learn useful patterns from video frames and study how the mouth changes over time. The availability of large video datasets has also helped researchers train and compare different models. For example, \cite{chung2016lipreading} introduced the Lip Reading in the Wild (LRW) dataset for recognizing 500 English word classes from videos collected from BBC television programmes. Later, \cite{chung2017sentences} introduced the Lip Reading Sentences in the Wild dataset, which focused on recognizing complete phrases and sentences instead of only a fixed set of words. These works helped researchers study lip-reading using larger datasets and more advanced models. However, developing similar systems for languages with limited data remains a challenge.
+
+One major problem in visual speech recognition is the need for a sufficient number of labelled video samples. A model must learn the mouth movements associated with different words from many examples. The samples should also include differences between speakers, such as their speaking style, mouth shape, and speed of speech. When only a small amount of data is available, it becomes difficult to train a model that works well for people who were not included in the training data. Research on low-resource languages has also identified the lack of digital data and other language resources as an important problem in developing language technologies \cite{magueresse2020low}. Therefore, building language-specific datasets is an important step towards studying visual speech recognition for languages that have received less attention.
+
+India is a multilingual country where people speak many different languages. The Census of India 2011 language report lists 22 Scheduled Languages and 99 Non-Scheduled Languages \cite{census2011language}. These languages belong to different language families and are used by communities across the country. Researchers have started exploring visual speech recognition for several Indian languages. For Hindi, \cite{patil2019hindi} developed a lip-reading approach using mouth-related features and a Long Short-Term Memory (LSTM) network. \cite{rudregowda2023kannada} studied visual speech recognition for Kannada using a VGG16-based convolutional neural network. \cite{kulkarni2024marathi} developed a Marathi lip-reading dataset and examined different neural network approaches. These studies show that language-specific video data and suitable models are important parts of building lip-reading systems for Indian languages.
+
+Research has also been carried out on languages spoken in Northeast India. \cite{prasad2025analysis} studied Assamese digit recognition using deep learning and developed a custom video dataset for their work. Their study used a CNN-LSTM model to learn features from lip movements. More recently, \cite{lyngdoh2026khasi} studied lip-reading for Khasi digits from zero to nine. They collected videos from nine speakers and used MediaPipe to extract lip-related features before applying machine learning classifiers. These studies provide useful examples of how visual speech recognition can be studied using data collected for a particular language. However, the tasks and methods used in these studies are different, and further research is still needed for many other languages spoken by smaller communities.
+
+Assam is a state in Northeast India with many linguistic and cultural communities. Assamese is widely used in the state, while Bodo, Mising, Tai, and other languages are also part of its linguistic diversity. The presence of different language communities makes language documentation and the development of language technologies important for the region. Government educational resources also include materials in several regional languages, such as Mising, Tai, Rabha, Tiwa, and Deuri \cite{scertassam2026languages}. However, the availability of educational or written materials does not necessarily mean that a language has the video datasets and other resources needed to develop an automatic speech recognition system. This is an important issue when studying languages that have limited digital resources.
+
+The history of Assam is also connected with Tai-speaking communities. The Tai-Ahom migrated to present-day Assam in the thirteenth century under the leadership of Siu-kha-pha and established Charaideo as their first capital. The site later became an important royal burial place. According to UNESCO, the Moidams at Charaideo represent the burial traditions of the Tai-Ahom, which continued for about 600 years, from the thirteenth to the nineteenth century \cite{unesco2024moidams}. This history provides a wider historical background to the Tai-speaking communities of Assam. The Tai-Ahom and Tai Phake are distinct communities, and the history of one should not be treated as the complete history of the other.
+
+Tai Phake, also called Phakial, is a Tai-speaking language used by a small community in Upper Assam. The Scheme for Protection and Preservation of Endangered Languages reports a population estimate of around 2,000 Tai Phake speakers\cite{deka2025studying}, mainly living in the Dibrugarh and Tinsukia districts of Assam \cite{sppeletaiphake}. This figure is an estimate rather than a recent census of speakers. Tai Phake is considered an endangered language in India. Linguistic documentation is important for understanding the language and recording its features for future study.  \cite{morey2005tailanguages} documented Tai Phake and other Tai languages of Assam, including their grammar, sound system, vocabulary, and writing system. Such studies provide useful information about the language and its use within the community.
+
+Tai Phake also has linguistic features that make it an important subject for further study. \cite{morey2020syllable} describes six lexical tones in Tai Phake, along with vowel sounds and differences in vowel length. These features are important parts of the language. However, a visual-only recognition system does not receive all the information available in spoken audio. It must learn from the visible movements of the lips and mouth. Some differences between spoken forms may not be clearly visible in a video. Therefore, it is important to examine how well visual speech recognition can distinguish the selected Tai Phake digit classes using mouth movements alone.
+
+Although previous studies have examined Tai Phake from linguistic and cultural perspectives, our literature search did not identify a published visual speech recognition system or a dedicated VSR dataset specifically for Tai Phake. This does not mean that no research has been conducted on the language. Instead, it points to a gap in the use of video-based methods for recognizing Tai Phake speech. Developing a VSR dataset for this language can provide a starting point for studying this problem. It can also help researchers understand which parts of the recognition process work well and which parts need further improvement.
+
+Collecting a dataset for a low-resource language can be difficult. Researchers need access to speakers, suitable recording conditions and enough examples for each target class. The videos must be checked and labelled carefully so that the training samples match the correct words. Differences between speakers must also be considered. If videos from the same speaker are used in both training and validation, the evaluation may not show how well the system works for a new speaker. For this reason, the separation of speakers between training and validation is important when evaluating a visual speech recognition model.
+
+To address this research gap, this study develops a visual-only digit recognition system for Tai Phake. A dataset was collected from 30 speakers, with recordings covering 11 target classes labelled from d0 to d10. The video frames are processed to extract the lip and mouth regions using Dlib facial landmarks. The cropped regions are prepared as 96 x 96 pixel images for model training. The study examines different deep learning approaches, including NN-LSTM, CNN-BiLSTM, CNN-GRU, CNN-BiGRU and a MobileNetV2-based model with a Transformer encoder. These models are evaluated using visual information from the video, without audio features.
+
+The dataset is divided by speaker, with 24 speakers assigned to training and six different speakers assigned to validation. Augmented versions of a speaker's data remain within that speaker's original partition. This prevents the same base speaker from appearing in both training and validation. The study aims to establish an initial experimental basis for Tai Phake digit recognition, compare the selected models, and identify the challenges that affect recognition performance. The dataset and experiments can provide a starting point for future work on visual speech recognition for Tai Phake and other low-resource languages of Northeast India.
+
+\section{Related Work}
+
+Visual Speech Recognition (VSR) has been studied by researchers using different datasets and deep learning models. Most early progress in this field was made using English because a large amount of video data was available for training and testing. More recent studies have also focused on languages with limited data. In this section, we discuss previous research related to visual speech recognition. The related work is divided into two main categories: international research and national research. The international studies include work on English and other languages, while the national studies focus on languages used in India, including Assamese and Khasi.
+
+\subsection{\textit{International Research}}
+
+One of the important works in visual speech recognition was carried out by Chung and Zisserman in \cite{chung2016lipreading}. They introduced the Lip Reading in the Wild (LRW) dataset, which contains video samples for 500 English word classes collected from BBC television programmes. The dataset includes recordings of different speakers and provides a way to train and test models for word recognition. Later, \cite{chung2017sentences} introduced the Lip Reading Sentences in the Wild (LRS) dataset. Unlike LRW, which focuses on individual words, LRS was developed for recognizing phrases and sentences from videos. Their work also presented a deep learning model that learns to recognize speech from sequences of mouth movements. These datasets became useful resources for testing and comparing visual speech recognition methods.
+
+\cite{ma2022multilingualvsr} studied visual speech recognition across multiple languages. Their work showed that both the model design and the amount of training data affect recognition performance. They explored improvements through data augmentation, model training methods and additional learning tasks. Their study also showed that training data from other languages can help improve visual speech recognition. This is important for low-resource languages because collecting a large number of video samples for every language is difficult.
+
+Despite this progress, visual speech recognition remains challenging for languages that do not have large video-text datasets. \cite{kim2023lowresource} proposed a method for low-resource lip-reading by combining general speech knowledge learned from a high-resource language with information specific to the target language. The main idea was to reuse useful knowledge from one language instead of training every part of the system from the beginning. Their study examined the method across English, Spanish, French, Italian and Portuguese. Although their approach also used language-specific audio information, the work is relevant because it addresses the difficulty of training lip-reading systems when video data are limited.
+
+Researchers have also worked on creating datasets for languages that have received less attention. \cite{rahmatullah2024idlr} released the Indonesian Lip Reading (ID-LR) dataset in 2024. It contains 105,300 videos covering 230 Indonesian word classes. The dataset provides separate training, validation and testing sets, making it useful for further work on Indonesian lip-reading. Another example is the LipBengal dataset, introduced in \cite{lipbengal2025}. This dataset contains visual data from 150 speakers and covers 54 Bengali classes, including phonemes, alphabets and symbols. The recordings were collected under different conditions to provide data for future lip-reading research. These datasets show the value of preparing language-specific visual data before developing and comparing recognition models.
+
+\cite{peymanfard2024armanav} introduced the Arman-AV dataset for Persian. It contains about 220 hours of video recordings from 1,760 speakers and was designed to support lip-reading as well as other speech-related tasks. The authors also studied visemes, which are groups of speech sounds that can produce similar visible mouth movements. Their work is useful for understanding the role of dataset size, speaker variation and visible mouth patterns in lip-reading. However, Arman-AV is an audio-visual dataset, whereas the system developed in the present study uses video and lip movements only.
+
+These international studies show that large datasets have helped improve visual speech recognition in several languages. They also show that the lack of video data remains a problem for languages with fewer digital resources. Therefore, collecting suitable video samples and testing models on speakers who were not used during training are important parts of research in this area.
+
+\subsection{\textit{National Research}}
+
+In India, researchers have explored visual speech recognition for languages such as Hindi, Kannada, Marathi, Indian English, Assamese and Khasi. However, the datasets and methods used in these studies differ, depending on the language and the task being recognized.
+
+\cite{patil2019hindi} developed an LSTM-based lip-reading system for Hindi using the Devanagari script. They collected video recordings from 50 people and used lip-related geometric features to recognize words and sentences. Their study reported different accuracy levels for tasks involving different numbers of words. This work showed that a language-specific dataset could be created when a suitable public dataset was not available. It also showed that recognizing complete sentences is more difficult than recognizing a smaller set of words.
+
+\cite{rudregowda2023kannada} studied visual speech recognition for Kannada using a VGG16-based convolutional neural network. Their work used visual features from video sequences to recognize speech in Kannada. In another study, Kulkarni and Kirange \cite{kulkarni2024marathi} developed a Marathi lip-reading dataset and examined different neural network methods. Their work focused on collecting language-specific data and using it to train models for Marathi. These studies show that both dataset preparation and model selection are important when building lip-reading systems for Indian languages.
+
+In \cite{indian2024audiovisual}, also developed a custom dataset for Indian English speech recognition. They used Dlib to extract visual features from the mouth region and an LSTM-based network for visual speech recognition. Their paper examined audio-based, visual-based and combined audio-visual methods. The visual-only part of their study is particularly relevant to the present work because it uses mouth information extracted from video. In our project, however, audio features and audio-visual combination are not used.
+
+More recently, \cite{prasad2025analysis} studied lip-reading of Assamese digits using deep learning. They created a custom dataset of Assamese digit videos and compared different model architectures. Their CNN-LSTM model achieved a reported accuracy of 83\%. This study is closely related to the present work because it focuses on digit recognition using lip movements in a language spoken in Assam. It also provides a useful example of how a dataset can be collected for a regional language and used to train a deep learning model.
+
+In contrast to this, \cite{lyngdoh2026khasi} studied lip-reading for the Khasi language, which is spoken in Northeast India. They collected digit videos from nine speakers covering the classes from zero to nine. They extracted lip-related features using MediaPipe and applied Principal Component Analysis (PCA) before training Support Vector Machine (SVM) and K-Nearest Neighbors (KNN) classifiers. The authors reported test accuracies of 94.44\% for SVM and 80.86\% for KNN. Their study is particularly relevant because it focuses on digit recognition for a language spoken in the same broad region as Tai Phake. However, these results should not be compared directly with results from other studies unless the datasets and evaluation methods are also comparable.
+
+The reviewed Indian studies show that lip-reading research has been carried out for several languages, including Assamese and Khasi. However, the methods, dataset sizes and recognition tasks vary between studies. In our literature search, we did not identify a published visual speech recognition system or a dedicated VSR dataset specifically for Tai Phake. This leaves room for further work on recognizing Tai Phake speech from lip movements alone.
+
+The present study addresses this gap by collecting video recordings of Tai Phake digits and comparing different deep learning models. The dataset contains 11 classes, labelled from d0 to d10, recorded from 30 speakers. The mouth regions are extracted from video frames and prepared for model training. The data are divided by speaker so that the speakers used for validation are not included in the training set. Unlike studies that use audio or combine audio with video, this work focuses only on visual information. The aim is to establish an initial baseline for Tai Phake digit recognition and identify the challenges that need to be addressed in future work.
+
+\section{Methodology}
+\subsection{Dataset}
+The Tai Phake Visual Speech Recognition dataset consists of 330 individual video samples collected from 30 speakers. Each speaker recorded the numbers from 0(pao) to 10(sip), resulting in 11 digit classes per speaker. The videos were recorded at a resolution of 720 × 720 pixels with a frame rate of 30 frames per second (FPS) and stored in MP4 format. Each video represents a single digit spoken by a participant and serves as an individual sample for visual speech recognition.
+
+The dataset is organized into folders according to the speaker IDs. Each speaker folder contains the corresponding digit video clips. The folder names follow the format `s{speakerNo}`, where `speakerNo` identifies the speaker. Within each folder, the video files follow the naming convention `d{clipIndex}.mp4`, where `clipIndex` represents the index assigned to the recorded digit clip. For example, a video stored in the folder `s1` and named `d0.mp4` represents a digit recording from speaker 1. This naming convention provides a simple and consistent way to identify and organize the video samples.
+
+The dataset contains recordings of all 11 target classes across the 30 speakers, providing visual samples of Tai Phake digit articulation. The videos are intended for training and evaluating deep learning models that recognize digits using visible lip and mouth movements without relying on audio information.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-10-15 125243.png}
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-10-15 125500.png}
+     \includegraphics[width=0.5\linewidth]{Screenshot 2026-10-15 125806.png}
+    \caption{Example of contents of one directory}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{Data Collection}
+The first step was to collect a dataset of Tai Phake digit videos. Since no publicly accessible dataset suitable for this study was identified, the videos were collected from speakers who can pronounce the target digits in Tai Phake. The dataset was prepared to support research on visual speech recognition for this low-resource language.
+
+A total of 30 speakers participated in the data collection. The participants included 15 male speakers and 15 female speakers. Each speaker recorded the digits from 0 to 10 once. The recordings were collected in a single session. The speakers represented different age groups and had differences in their speaking styles and accents. These differences provide some variation in the visual data used for training and evaluation.
+
+The videos were recorded using a phone camera at a resolution of 720p and a frame rate of 30 frames per second. The speakers were positioned facing the camera so that their faces and mouths could be seen clearly. The recordings were made against a plain, light-coloured
+background. This helped keep the face visible and reduced visual distractions from the surroundings.However, the exact recording distance was not measured.
+
+Each video was assigned a digit label and organized according to its speaker. The 11 target classes were labelled from d0 to d10. The original dataset therefore contains 330 video recordings, with 30 recordings for each digit class. Table~\ref{tab:taiphake_digits}
+presents the digit labels, their Tai Phake transliterations and the number of original video samples in each class.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c}
+        \textbf{Digit} & \textbf{Transliteration} & \textbf{No. of Samples}\\
+        \hline
+        0 & Pao & 80 \\
+        1 & Nung & 80 \\
+        2 & Saung & 80 \\
+        3 & Sam & 80 \\
+        4 & Si & 80 \\
+        5 & Ha & 80 \\
+        6 & Houk & 80 \\
+        7 & Seit & 80 \\
+        8 & Pet & 80 \\
+        9 & Kao & 80 \\
+        10 & Sip & 80 \\
+    \end{tabular}
+    \caption{Phakial digits, their transliteration and the number of samples}
+    \label{tab:placeholder}
+\end{table}
+
+The original videos form the basis of the complete preprocessing
+pipeline. Keeping the speaker IDs and digit labels attached to each
+recording makes it possible to track every sample through frame
+extraction, lip cropping, augmentation and model training. This is
+also important when dividing the data into training and validation
+sets based on speaker identity.
+
+
+\subsection{Data Preprocessing}
+In the preprocessing part, we converted the video recordings of Tai Phake into a sequence of images. This will then be fed to the model for training and testing. The preprocessing stage includes four steps: Video segmentation, video frame extraction, mouth region extraction (that is extraction of the region of interest) and resizing of the images to a standard size. We experimented with different sizes ( 96 x 96, 128 x 64, 112 x 112) to check how our model's accuracy changes.
+
+\textbf{Video Segmentation}: The digits were initially recorded as one continuous video. Thus, these recordings were manually divided into individual clips. Each clip file were stored in MP4 format and corresponds to a single digit. For example, the recordings of each person was divided into separate clips for words like Pao (zero), Nung (one), and so on.  This was done with the applications Microsoft Clipchamp and Kdenlive. This helped to ensure the video clips only contained the recording of the single digit. It helped to remove and prevent any overlapping with other words like the previous word or the next word.
+
+\textbf{Video Frame Extraction and Region of Interest Detection}: For video frame extraction, Dlib was used. Dlib is an open-source face detector. It is used during the face detection and mouth region extraction. \cite{attricnn} used similar dlib-based facial landmark detection to extract the mouth region from the frames. It showed that Dlib can be used for mouth region extraction in a lip-reading pipeline. The extracted lip images can then be used for classifying the words with a convolutional neural network (CNN). The order of the frames were kept sequentially to keep the temporal information intact.
+
+\textbf{Image Resizing}: The extracted images of the mouth region were resized to a uniform resolution of 96 x 96 pixel, 128 x 64 pixels, 112 x 112 pixels. Each video sequence was shot with a 30 fps. These were visually evaluated to determine which one would be the best for retaining the shape and features of the lips. After examining, we selected 96 x 96 because this resolution did not have too much stretching or distortion. None of the lip parts were cropped. Therefore, there was no loss of relevant visual information. Keeping the same size for all the frames helps to provide consistent input for the next stages of the model processing while maintaining the temporal order of mouth movements.
+
+\textbf{Data Organization and Augmentation}:
+Deep Learning models require a huge amount of data. Data augmentation is a set of techniques that improves the size and quality of the training dataset such that deep learning models can be built using them \cite{shorten2019survey}. We have used the conservative data augmentation to increase the diversity of the training samples. We kept the augmentation parameters in a small range to decrease distortion of the mouth region. Translation was set to $\pm3$  pixels, rotation to $\pm3^\circ$, and scaling to a range of 0.97 to 1.03. Contrast was adjusted using an alpha range of 0.92 to 1.08, while brightness was varied using a beta range of -10 to +10.
+
+Additional augmentations included Gaussian noise with a standard deviation \(\sigma\)\ between 1.0 and 3.5, applied with a probability of 50\%, and mild Gaussian blur using a \(3 \times 3\) kernel with \(\sigma = 0.5\), applied with a probability of 30\%. The border mode was used to handle image boundaries during geometric transformations, and JPEG compression quality was set to 95. These controlled transformations were intended to improve the variability of the training data while maintaining the lip shapes and movement patterns relevant to Tai Phake digit recognition.
+\subsection{Model Training}
+
+The models were trained to recognize Tai Phake digits from silent videos of mouth movements. The task involved 11 classes. These classes represented the digits from 0 to 10. Several deep learning models were tested. These included custom Convolutional Neural Networks (CNNs) with recurrent layers. Pretrained CNN models were also combined with Bidirectional Long Short-Term Memory (BiLSTM) layers. A Transformer-based model was also evaluated. The models were compared to study their ability to learn spatial features from mouth images. Their ability to learn temporal patterns from lip movements was also examined.
+
+Each video was represented by a sequence of 30 frames. Each frame contained a mouth region of interest (ROI) of size \(96 \times 96\) pixels. The images had three colour channels. The mouth regions were extracted using Dlib's 68-point facial landmark detector. Landmarks 48–67 were used for this purpose. Letterboxing was applied to preserve the original aspect ratio of the mouth region. This helped prevent image distortion. The frames were then normalized before being passed to the models.
+
+Data augmentation was used to increase the variety of training samples. It was applied only to the training data. The techniques included small translations and rotations. Scaling was also applied. Brightness and contrast were adjusted. Gaussian noise and Gaussian blur were also used. Horizontal flipping was not applied. This helped preserve the original mouth appearance. The dataset was divided into training, validation, and testing sets based on speakers. Each speaker appeared in only one set. This ensured that the same speaker was not present across different sets. The models were therefore evaluated on speakers whose videos were not used during training.
+
+The proposed architecture used MobileNetV2 as a pretrained CNN. It extracted spatial features from individual frames. These features were then passed to a four-block Transformer encoder. The encoder learned temporal relationships between frames. It used four attention heads. The feature dimension was set to 256. This helped the model capture relationships between mouth movements at different time steps. Temporal Attention Pooling was then used to combine the frame representations. It assigned different importance to different frames. The resulting representation was passed to a fully connected layer. The layer used a Softmax activation function. It predicted one of the 11 Tai Phake digit classes.
+
+The models were trained using the Adam optimizer. The batch size was set to 16. The pretrained models were trained in an initial stage. During this stage, the CNN backbone remained frozen. Only the classification layers were trained. Some experiments included a fine-tuning stage. Selected upper layers of the CNN backbone were unfrozen during this stage. A lower learning rate was used for fine-tuning. However, the MobileNetV2 backbone remained frozen in the final Transformer configuration. This helped reduce overfitting. Early stopping was based on validation loss. Model checkpointing was also used. The best model weights were selected based on validation performance. A random seed of 42 was set for Python, NumPy, and TensorFlow. This helped support reproducibility.
+
+The trained models were evaluated using test speakers who were not included in the training or validation sets. The MobileNetV2 model with a four-block Transformer encoder and Temporal Attention Pooling achieved the best reported performance among the experiments described here. It obtained a test accuracy of 48.48%.
+
+\section{Results and Analysis}
+
+hello hi how are you, this project sucks the life out of everyone working on it. Please get rid of it asap. .
+
+
+\section{Challenges and Limitations}
+\begin{enumerate}
+    \item Difficulty in finding native speakers: Since the total population of the Phakial people is very less, finding a sufficient number of speakers who could speak Tai Phake was a big challenge. Moreover, it is an endangered language so there are not many people who know this language.
+    \item Computational Constraints: Training deep learning models such as the MobileNetV2-Transformer architecture presented a significant challenge due to limited computational resources. Standard local machines required approximately 2-3 hours per training run, whereas execution on a resource-efficient system (e.g., Apple Silicon MacBook) completed the same process in roughly 15 minutes. This hardware limitation shows the computational intensity of processing sequential video frames for visual speech recognition and suggests that future work would benefit from leveraging cloud-based GPUs or higher-end hardware to scale experimentation.
+    \item Viseme Similarity Error: Some words sound similar and have identical lip movements. For example: Si and Sip have almost identical lip movements. This makes it difficult for the model to learn the difference between the digits using only visual information. This has caused misclassification.
+    \item The limited size of the dataset, consisting of 330 video samples from 30 speakers across 11 classes, has made the model learn the specific patterns from the training data. As a result, the model is performing better on the dataset we have trained the model on but this has reduced its performance on unseen speakers and videos.
+\end{enumerate}
+\subsection{Evaluation Metrics}
+Classification Report, Confusion matrix, ROC curve.
+\section{Conclusion and future scope}
+\section{Conflict of Interest}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
