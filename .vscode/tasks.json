@@ -5,8 +5,7 @@
 			"label": "Compile and run",
 			"type": "shell",
 			"group": {
-				"kind": "build",
-				"isDefault": true
+				"kind": "build"
 			},
 			"windows": {
 				"command": "cmd",
@@ -31,6 +30,37 @@
 			},
 			"problemMatcher": {
 				"owner": "cpp",
+				"fileLocation": [
+					"relative",
+					"${workspaceFolder}"
+				],
+				"pattern": {
+					"regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"message": 5
+				}
+			}
+		},
+		{
+			"label": "Compile and run Java",
+			"type": "shell",
+			"command": "/bin/bash",
+			"args": [
+				"-c",
+				"java \"${file}\" < \"${workspaceFolder}/input.txt\" > \"${workspaceFolder}/output.txt\" && rm -rf \"${fileDirname}/${fileBasenameNoExtension}.class\""
+			],
+			"presentation": {
+				"reveal": "silent"
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": {
+				"owner": "java",
 				"fileLocation": [
 					"relative",
 					"${workspaceFolder}"
