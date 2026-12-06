@@ -1,6 +1,15 @@
 {
 	"cmake.sourceDirectory": "/Users/milinda/ghq/github.com/legion2004/Programs",
 	"java.debug.settings.onBuildFailureProceed": true,
+	"java.server.launchMode": "LightWeight",
+	"java.import.gradle.enabled": false,
+	"java.import.maven.enabled": false,
+	"java.autobuild.enabled": false,
+	"java.import.exclusions": [
+		"**/AppDev/**",
+		"**/.gradle/**",
+		"**/build/**"
+	],
 	"cmake.configureOnOpen": true,
 	"java.project.sourcePaths": [
 		"JAVA/"
@@ -111,5 +120,6 @@
 	"dataworkspace.excludedProjects": [
 		"4th-sem/4th-sem.sqlproj"
 	],
-	"livePreview.defaultPreviewPath": "/WebDev-stuff/codewithharryWebDev/codewithharryHTML,CSS&JS/CSS/tut15/index.html"
+	"livePreview.defaultPreviewPath": "/WebDev-stuff/codewithharryWebDev/codewithharryHTML,CSS&JS/CSS/tut15/index.html",
+	"antigravity.enableInlineDiff": false
 }
