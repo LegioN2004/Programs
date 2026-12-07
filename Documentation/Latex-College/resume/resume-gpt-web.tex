@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{enumitem,titlesec,xcolor}
+\definecolor{linkblue}{HTML}{164F73}
+\usepackage[colorlinks=true,urlcolor=linkblue,pdfauthor={Milinda Barua}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\setlist[itemize]{leftmargin=1.25em,topsep=2pt,itemsep=2pt,parsep=0pt}
+\newcommand{\entry}[2]{\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\source}[2]{\href{#1}{\small #2}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Milinda Barua}\\[3pt]
+Dibrugarh, Assam \enspace$\cdot$\enspace
+\href{mailto:milindabarua04@gmail.com}{milindabarua04@gmail.com}\\[2pt]
+\href{https://milinda.me}{milinda.me} \enspace$\cdot$\enspace
+\href{https://github.com/LegioN2004}{GitHub} \enspace$\cdot$\enspace
+\href{https://linkedin.com/in/milinda-barua}{LinkedIn}
+\end{center}
+
+\section*{Education}
+\entry{Dibrugarh University Institute of Engineering and Technology}{Expected Aug 2027}
+B.Tech in Computer Science and Engineering \hfill Semester 6 SGPA: 8.41
+
+\section*{Experience}
+\textbf{Technology Innovation and Development Foundation, IIT Guwahati}\par
+\entry{Full-Stack Development Intern}{Jan -- Feb 2026}
+\begin{itemize}
+  \item Updated the railway incident dashboard so zonal officials could open an incident's location on a map directly from its alert. Fixed access for the zonal-head role.
+\end{itemize}
+\entry{Full-Stack Development Intern}{Jun -- Jul 2025}
+\begin{itemize}
+  \item Developed station-admin and ground-staff workflows for a railway inspection system with a Django web interface, a Flask API, and a MySQL database.
+\end{itemize}
+
+\section*{Projects}
+\entry{Bionexa \enspace\source{https://bionexa.milinda.me}{Demo} \enspace\source{https://gitlab.com/legion2004/bionexa}{GitLab}}{Aug 2025 -- Present}
+\textit{Healthcare platform for patients and care providers}
+\begin{itemize}
+  \item Built a medicine search in React that helps patients find nearby pharmacies stocking a requested medicine, using a shared catalog and distance queries in PostgreSQL.
+  \item Built a persistent multi-pharmacy cart with Zustand. Wrote tests for stock limits, per-pharmacy grouping, and total recalculation when quantities change.
+  \item Integrated Razorpay checkout and created pharmacy orders and inventory updates in a single database transaction. Delivered order-status updates to clients over WebSockets.
+\end{itemize}
+\entry{Chatterbox \enspace\source{https://github.com/LegioN2004/chatterbox}{GitHub}}{Oct 2025 -- Nov 2026}
+\textit{Video calling application}
+\begin{itemize}
+  \item Integrated Stream Video into a Next.js call interface with shareable links and participant controls. Added feedback for users joining a call or reconnecting after a dropped connection.
+  \item Built a searchable user directory with Convex and Clerk. Debounced lookups as users typed and handled loading, empty results, and user selection in the interface.
+\end{itemize}
+
+\section*{Technical Skills}
+\textbf{Frontend} \enspace JavaScript, TypeScript, React, Next.js, Zustand, Tailwind CSS\\
+\textbf{Backend} \enspace Node.js, Express, Python, Django, Flask, WebSockets\\
+\textbf{Data and tools} \enspace PostgreSQL, MySQL, Drizzle ORM, Git
+
+\section*{Leadership}
+\entry{Organizer, GDG on Campus, Dibrugarh University}{Aug 2024 -- Aug 2025}
+Led four teams and organized five events reaching over 200 students.
+\end{document}
