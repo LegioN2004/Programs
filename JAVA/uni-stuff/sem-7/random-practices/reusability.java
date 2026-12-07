@@ -1,3 +1,5 @@
+import java.util.Scanner sc;
+
 class Vehicle {
     void start() {
         System.out.println("Vehicle starts");
