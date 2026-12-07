@@ -7,6 +7,39 @@
 *node_modules
 *dbConfig.js
 
+# LaTeX build artifacts
+*.acn
+*.acr
+*.alg
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.lol
+*.lot
+*.maf
+*.mtc*
+*.nav
+*.out
+*.ptc
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
 
 # Ignore generated files and directories for Java
 *.class
