@@ -1,9 +1,0 @@
-newgahorinew
-false
-true
-true
-false
-false
-false
-gahori
-gahori
